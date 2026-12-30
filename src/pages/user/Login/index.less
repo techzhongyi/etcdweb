@@ -3,57 +3,81 @@
 .container {
   display: flex;
   flex-direction: column;
-  height: 100vh;
+  height: 100dvh;
+  min-height: 100vh;
   overflow: auto;
+  background: #0b191d;
 }
-.left_img {
-  width: 100%;
-  height: auto;
-}
+
 .loginLogo {
   position: absolute;
-  top: 35px;
-  left: 47px;
+  top: 30px;
+  left: 40px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  .logoText{
+    font-size: 22px;
+    color: #fff;
+    margin-left: 16px;
+    font-weight: 680;
+  }
   img {
-    width: 295px;
-    height: 65px;
+    width: 50px;
+    height: auto;
   }
 }
 
 .content {
+  position: relative;
   display: flex;
   flex: 1;
   align-items: center;
   justify-content: center;
+  padding: 24px;
   background-image: url('../../../../public/icons/bkpic.png');
   background-position: center;
+  background-repeat: no-repeat;
   background-size: cover;
+
   .main {
-    width: 650px;
-    height: 490px;
-    background-color: rgba(246, 246, 246, 0.5);
-    border: 1px solid #fff;
-    border-radius: 8px;
+    position: relative;
+    z-index: 1;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: center;
+    width: 448px;
+    min-height: 438px;
+    padding: 42px 45px 30px;
+    background: linear-gradient(145deg, #133034 0%, #0e2226 54%, #0d2327 100%);
+    border: 1px solid #31545b;
+    border-radius: 16px;
+    box-shadow:
+      rgba(1, 13, 16, 0.6) 0 24px 72px 0,
+      rgba(152, 244, 219, 0.055) 0 1px 0 0 inset;
+
     .ant-pro-form-login-container {
-      padding: unset;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      width: 652px;
+      align-items: stretch;
       width: 100%;
-      background: rgba(255, 255, 255, 0);
+      padding: unset;
+      background: transparent;
     }
   }
 }
+
 .ant-pro-form-login-main {
-  width: unset !important;
-  margin: 15px auto;
+  width: 100% !important;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0;
 }
+
 .main {
-  @media screen and (max-width: @screen-sm) {
-    width: 95%;
-  }
+  color: #edf7f3;
 
   :global {
     .@{ant-prefix}-tabs-nav-list {
@@ -62,190 +86,162 @@
     }
   }
 
-
   .loginTitle {
-    margin-bottom: 20px;
-    padding-bottom: 5px;
-    color: #000;
-    font-weight: 500;
-    font-size: 42px;
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    box-sizing: border-box;
+    width: 100%;
+    margin: 0 0 32px;
+    padding: 0;
+    color: #edf7f3;
+    font-family: 'Noto Sans SC Variable', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-weight: 600;
+    font-size: 26px;
+    line-height: 36.4px;
+    text-align: center;
+    letter-spacing: 0.39px;
+
+    .cicd {
+      display: inline-block;
+      margin: 0 6px;
+      color: #72d8ed;
+      font-family: 'JetBrains Mono Variable', 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace;
+      font-weight: 600;
+      font-size: 22.1px;
+      line-height: 30.94px;
+      letter-spacing: 1.2155px;
+      vertical-align: baseline;
+    }
+  }
+
+  .fieldLabel {
+    margin: 0 0 8px;
+    color: rgba(237, 247, 243, 0.72);
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 22.4px;
+  }
+
+  .loginTip {
+    margin-top: 16px;
+    color: rgba(237, 247, 243, 0.45);
+    font-size: 12px;
+    line-height: 20px;
     text-align: center;
   }
-  .icon {
-    margin-left: 16px;
-    color: rgba(0, 0, 0, 0.2);
-    font-size: 24px;
-    vertical-align: middle;
-    cursor: pointer;
-    transition: color 0.3s;
-    &:hover {
-      color: @primary-color;
+
+  .ant-input-affix-wrapper,
+  .ant-input {
+    height: 48px;
+    color: #edf7f3;
+    font-size: 14px;
+    background: rgba(1, 13, 16, 0.35);
+    border: 1px solid #31545b;
+    border-radius: 8px;
+    box-shadow: none;
+
+    &::placeholder {
+      color: rgba(237, 247, 243, 0.35);
+    }
+
+    &:hover,
+    &:focus {
+      background: rgba(1, 13, 16, 0.5);
+      border-color: #72d8ed;
     }
   }
 
+  .ant-input-affix-wrapper {
+    padding: 0 14px;
 
+    .ant-input-prefix {
+      margin-right: 10px;
+      color: rgba(237, 247, 243, 0.55);
+    }
+
+    .ant-input-password-icon {
+      color: rgba(237, 247, 243, 0.55);
+    }
+  }
+
+  .ant-input-affix-wrapper > input.ant-input {
+    height: auto;
+    padding: 0;
+    color: #edf7f3;
+    background: transparent;
+    border: none;
+  }
+
+  .ant-btn {
+    height: 48px;
+    font-size: 16px;
+    font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    box-shadow: none;
+  }
+  .ant-btn-primary {
+    color: #0b2a24;
+    background: #83F2CD;
+    border-color: #83F2CD;
+    margin-top: 13px;
+
+    &:hover,
+    &:focus {
+      color: #0b2a24;
+      background: #7bead0;
+      border-color: #7bead0;
+    }
+  }
+
+  .ant-pro-form {
+    width: 100%;
+  }
+
+  .ant-form-item {
+    margin-bottom: 20px;
+  }
+
+  .ant-alert {
+    margin-bottom: 16px;
+    padding: 8px 12px;
+  }
 }
 
-//pc
-@media screen and (min-width: 768px) and (max-width: 1920px) {
-  .ant-pro-form-login-main {
-    width: 200px !important;
-    margin: 15px auto;
-  }
+@media screen and (max-width: 520px) {
   .loginLogo {
-    position: absolute;
-    top: 28px;
-    left: 38px;
-    img {
-      width: 236px;
-      height: 52px;
-    }
-  }
-  .main {
-    width: 455px !important;
-    height: 343px !important;
-    margin: 28px auto;
-    .loginTitle {
-      font-size: 30px;
-      line-height: 23px;
-    }
-    .ant-alert {
-      padding: 4px 7px;
-    }
-    // 手机号输入框样式
-    .ant-input-affix-wrapper {
-      width: 100%;
-      height: 42px;
-    }
-    .ant-btn {
-      height: 42px;
-      // border-color: #20a395;
-      box-shadow: none;
-    }
-    .ant-btn-primary {
-      height: 42px;
-      // background-color: #20a395;
-    }
-  }
-}
-
-// ipad pro
-@media screen and (min-width: 481px) and (max-width: 767px) {
-  .ant-pro-form-login-main {
-    width: 200px !important;
-    margin: 15px auto;
-  }
-  .loginLogo {
-    position: absolute;
     top: 18px;
-    left: 23px;
+    left: 20px;
+
     img {
       width: 147px;
-      height: 32px;
     }
   }
+
   .content {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    .left {
-      display: none;
-    }
-    .right {
-      width: 100%;
-    }
+    padding: 16px;
 
     .main {
-      width: 455px !important;
-      height: 343px !important;
-      margin: 28px auto;
-      .loginTitle {
-        font-size: 16px;
-        line-height: 23px;
-      }
-      .ant-input-lg {
-        font-size: 12px;
-      }
-      .ant-btn-lg {
-        font-size: 12px;
-      }
-      .ant-alert {
-        padding: 4px 7px;
-      }
-      // 手机号输入框样式
-      .ant-input-affix-wrapper {
-        width: 100%;
-        height: 32px;
-      }
-      .ant-btn {
-        height: 32px;
-        // border-color: #20a395;
-        box-shadow: none;
-      }
-      .ant-btn-primary {
-        height: 32px;
-        // background-color: #20a395;
-      }
-    }
-  }
-}
-
-// 手机等小屏设备宽度
-@media screen and (min-width: 320px) and (max-width: 480px) {
-  .ant-pro-form-login-main {
-    width: 200px !important;
-    margin: 15px auto;
-  }
-  .loginLogo {
-    position: absolute;
-    top: 18px;
-    left: 23px;
-    img {
-      width: 147px;
-      height: 32px;
-    }
-  }
-  .content {
-    display: flex;
-    flex-direction: column;
-    .left {
-      display: none;
-    }
-    .right {
       width: 100%;
+      min-height: auto;
+      padding: 32px 22px 24px;
     }
   }
 
   .main {
-    width: 80% !important;
-    height: 340px !important;
     .loginTitle {
-      font-size: 16px;
-      line-height: 23px;
-    }
-    .ant-input-affix-wrapper {
-      height: 32px;
+      margin-bottom: 24px;
+      font-size: 22px;
+      line-height: 32px;
     }
 
-    .ant-input-lg {
-      font-size: 12px;
+    .ant-input-affix-wrapper,
+    .ant-input,
+    .ant-btn,
+    .ant-btn-primary {
+      height: 42px;
+      font-size: 14px;
     }
-
-    .ant-btn-lg {
-      height: 32px;
-      font-size: 12px;
-    }
-
-    .ant-alert {
-      padding: 4px 7px;
-    }
-  }
-
-  .footer {
-    font-size: 10px !important;
-  }
-
-  footer .sx_footer .left p {
-    font-size: 10px !important;
   }
 }
